@@ -31,6 +31,7 @@ def valid_workable_file(filename: str, logger: Logger = module_logger) -> bool:
                 logger.debug("File is valid and non-empty: %s", filename)
             else:
                 logger.debug("File is empty: %s", filename)
+                return False
         return True
     except Exception as e:
         logger.debug("Error opening %s: %s", filename, e)
@@ -120,5 +121,4 @@ def _is_file_empty(dt: xr.DataTree) -> bool:
                 if not all_nan and not all_fill_val:
                     return False  # Found a non-empty variable
 
-    # Check all child groups recursively, and return True if all variables and groups are empty.
-    return all(_is_file_empty(child_group) for child_group in dt.groups.values())
+    return True
