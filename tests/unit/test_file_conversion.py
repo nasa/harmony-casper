@@ -17,14 +17,15 @@ def test_coversion():
 
     with TemporaryDirectory() as temp_dir:
         for fname in test_file_paths:
-            test_data_dir = fname.rsplit("/", 1)[0]
+            fpath = Path(fname)
+            test_data_dir = fpath.parent
             csv_test_files = sorted([f for f in listdir(test_data_dir) if "csv" in f])
             num_csv_test_files = len(csv_test_files)
 
             # Convert test file to CSVs
-            output_dir = f"{temp_dir}/{fname.split('/')[-2]}"
+            output_dir = Path(temp_dir) / fpath.parent.name
             makedirs(output_dir, exist_ok=True)
-            zip_file = f"{output_dir}/{fname.rsplit('/', 1)[-1].replace('.nc', '.zip')}"
+            zip_file = output_dir / fpath.with_suffix(".zip").name
             num_csv_files = convert_to_csv(
                 fname,
                 zip_file,
@@ -35,17 +36,13 @@ def test_coversion():
             with ZipFile(zip_file, "r") as zip_ref:
                 zip_ref.extractall(output_dir)
             op_files = sorted(
-                [f.split("/")[-1] for f in listdir(f"{output_dir}") if "Readme" in f or "csv" in f]
+                [Path(f).name for f in listdir(f"{output_dir}") if "Readme" in f or "csv" in f]
             )
             test_files = sorted(
-                [
-                    f.split("/")[-1]
-                    for f in listdir(f"{test_data_dir}")
-                    if "Readme" in f or "csv" in f
-                ]
+                [Path(f).name for f in listdir(f"{test_data_dir}") if "Readme" in f or "csv" in f]
             )
             assert op_files == test_files
             for f in test_files:
-                f1 = Path(f"{output_dir}") / f"{f}"
-                f2 = Path(f"{test_data_dir}") / f"{f}"
+                f1 = Path(output_dir) / f
+                f2 = Path(test_data_dir) / f
                 assert f1.read_bytes() == f2.read_bytes()

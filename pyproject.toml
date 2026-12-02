@@ -13,6 +13,7 @@ authors = [
     { name = "Kim Cunnningham", email = "kimberly.cunningham@nasa.gov" }
 ]
 dependencies = [
+    "pytest>=8.1.1",
     "dask>=2026.8.0",
     "netcdf4>=1.7.4",
     "pandas>=3.0.6",
