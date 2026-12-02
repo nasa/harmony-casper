@@ -4,6 +4,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
+import pytest
+
 from casper.convert_to_csv import (
     convert_to_csv,
 )
@@ -13,36 +15,39 @@ from . import test_file_paths
 module_logger = logging.getLogger(__name__)
 
 
-def test_coversion():
-
+@pytest.mark.parametrize(
+    "fname",
+    test_file_paths,
+)
+def test_coversion(fname):
     with TemporaryDirectory() as temp_dir:
-        for fname in test_file_paths:
-            fpath = Path(fname)
-            test_data_dir = fpath.parent
-            csv_test_files = sorted([f for f in listdir(test_data_dir) if "csv" in f])
-            num_csv_test_files = len(csv_test_files)
+        # for fname in test_file_paths:
+        fpath = Path(fname)
+        test_data_dir = fpath.parent
+        csv_test_files = sorted([f for f in listdir(test_data_dir) if "csv" in f])
+        num_csv_test_files = len(csv_test_files)
 
-            # Convert test file to CSVs
-            output_dir = Path(temp_dir) / fpath.parent.name
-            makedirs(output_dir, exist_ok=True)
-            zip_file = output_dir / fpath.with_suffix(".zip").name
-            num_csv_files = convert_to_csv(
-                fname,
-                zip_file,
-                logger=module_logger,
-            )
-            assert num_csv_files == num_csv_test_files
-            # Extract converted files and compare to test files in unit-test-data
-            with ZipFile(zip_file, "r") as zip_ref:
-                zip_ref.extractall(output_dir)
-            op_files = sorted(
-                [Path(f).name for f in listdir(f"{output_dir}") if "Readme" in f or "csv" in f]
-            )
-            test_files = sorted(
-                [Path(f).name for f in listdir(f"{test_data_dir}") if "Readme" in f or "csv" in f]
-            )
-            assert op_files == test_files
-            for f in test_files:
-                f1 = Path(output_dir) / f
-                f2 = Path(test_data_dir) / f
-                assert f1.read_bytes() == f2.read_bytes()
+        # Convert test file to CSVs
+        output_dir = Path(temp_dir) / fpath.parent.name
+        makedirs(output_dir, exist_ok=True)
+        zip_file = output_dir / fpath.with_suffix(".zip").name
+        num_csv_files = convert_to_csv(
+            fname,
+            zip_file,
+            logger=module_logger,
+        )
+        assert num_csv_files == num_csv_test_files
+        # Extract converted files and compare to test files in unit-test-data
+        with ZipFile(zip_file, "r") as zip_ref:
+            zip_ref.extractall(output_dir)
+        op_files = sorted(
+            [Path(f).name for f in listdir(f"{output_dir}") if "Readme" in f or "csv" in f]
+        )
+        test_files = sorted(
+            [Path(f).name for f in listdir(f"{test_data_dir}") if "Readme" in f or "csv" in f]
+        )
+        assert op_files == test_files
+        for f in test_files:
+            f1 = Path(output_dir) / f
+            f2 = Path(test_data_dir) / f
+            assert f1.read_bytes() == f2.read_bytes()
