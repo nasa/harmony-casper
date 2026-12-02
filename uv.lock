@@ -577,6 +577,7 @@ dependencies = [
     { name = "pandas" },
     { name = "pyarrow" },
     { name = "pystac" },
+    { name = "pytest" },
     { name = "requests" },
     { name = "xarray" },
 ]
@@ -613,6 +614,7 @@ requires-dist = [
     { name = "pandas", specifier = ">=3.0.6" },
     { name = "pyarrow", specifier = ">=26.0.1" },
     { name = "pystac", specifier = ">=1.15.2" },
+    { name = "pytest", specifier = ">=8.1.1" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=9.1.1" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=7.1.0" },
     { name = "requests", specifier = ">=2.34.2,<3.0.0" },

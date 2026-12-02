@@ -5,8 +5,9 @@ The format is based on [Common Changelog](https://common-changelog.org/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
+- Added L1 test files and updated code to process new test files.
+- Updated code to set the file creation date-time to the time the file is created. If unset, the default creation time is Jan 1, 1980, 12AM.
 - Updated file validation code to use xarray to verify the file is valid and not empty. Was using netcdef4 which failed with HDF5 files
-- Updated code to set the file creation dat-time to the time the file is created. If unset, the default creation time is Jan 1, 1980, 12AM.
 
 ## [1.1.0] - 2026-11-11
 
