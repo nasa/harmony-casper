@@ -14,10 +14,12 @@ from casper.file_ops import (
 def run_casper(input_file: str):
     """Parse arguments and run casper on specified input file."""
     if not valid_input_file(input_file):
-        raise ValueError("Input filename not valid")
-
+        print(f"{input_file} cannot be processed.")
+        sys.exit(1)
     if not valid_workable_file(input_file):
-        raise ValueError("Input file not valid")
+        print(f"Input {input_file} is empty.")
+        sys.exit(1)
+
     zip_file_name = f"{Path(input_file).stem}.zip"
     convert_to_csv(input_file, zip_file_name)
 
