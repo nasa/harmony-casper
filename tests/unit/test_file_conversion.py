@@ -19,7 +19,7 @@ module_logger = logging.getLogger(__name__)
     "fname",
     test_file_paths,
 )
-def test_coversion(fname):
+def test_conversion(fname):
     with TemporaryDirectory() as temp_dir:
         # for fname in test_file_paths:
         fpath = Path(fname)
